@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.12, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 2 items
+
+../tests/test_outputs.py .F                                              [100%]
+
+=================================== FAILURES ===================================
+__________________ test_success_criteria_3_to_6_report_values __________________
+
+    def test_success_criteria_3_to_6_report_values():
+        """Success criteria 3-6: verify the generated summary values."""
+>       assert load_report() == expected_report()
+E       AssertionError: assert {'top_path': ...nique_ips': 3} == {'top_path': ...nique_ips': 3}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'total_requests': 7} != {'total_requests': 6}
+E         Use -v to get more diff
+
+/tests/test_outputs.py:49: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_success_criterion_2_report_exists
+FAILED ../tests/test_outputs.py::test_success_criteria_3_to_6_report_values
+========================= 1 failed, 1 passed in 0.06s ==========================

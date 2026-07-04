@@ -1,0 +1,41 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 2,
+            "passed": 1,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1783185060.5508049,
+            "stop": 1783185060.6078737
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_success_criterion_2_report_exists",
+                "status": "passed",
+                "duration": 0.002785157000005256,
+                "start": 1783185060.584876,
+                "stop": 1783185060.5885208,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_success_criteria_3_to_6_report_values",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0038662989999806996,
+                "start": 1783185060.5891416,
+                "stop": 1783185060.6067398,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_success_criteria_3_to_6_report_values():\n        \"\"\"Success criteria 3-6: verify the generated summary values.\"\"\"\n>       assert load_report() == expected_report()\nE       AssertionError: assert {'top_path': ...nique_ips': 3} == {'top_path': ...nique_ips': 3}\nE         \nE         Omitting 2 identical items, use -vv to show\nE         Differing items:\nE         {'total_requests': 7} != {'total_requests': 6}\nE         Use -v to get more diff\n\n/tests/test_outputs.py:49: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

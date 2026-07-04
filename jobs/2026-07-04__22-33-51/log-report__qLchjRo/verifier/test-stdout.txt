@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.12, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 2 items
+
+../tests/test_outputs.py FF                                              [100%]
+
+=================================== FAILURES ===================================
+____________________ test_success_criterion_2_report_exists ____________________
+
+    def test_success_criterion_2_report_exists():
+        """Success criterion 2: report is written to /app/report.json."""
+>       assert Path("/app/report.json").exists()
+E       AssertionError: assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+E        +      where PosixPath('/app/report.json') = Path('/app/report.json')
+
+/tests/test_outputs.py:44: AssertionError
+__________________ test_success_criteria_3_to_6_report_values __________________
+
+    def test_success_criteria_3_to_6_report_values():
+        """Success criteria 3-6: verify the generated summary values."""
+>       assert load_report() == expected_report()
+               ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_report():
+        report = Path("/app/report.json")
+>       assert report.exists(), "report.json was not created"
+E       AssertionError: report.json was not created
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:38: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_success_criterion_2_report_exists - Ass...
+FAILED ../tests/test_outputs.py::test_success_criteria_3_to_6_report_values
+============================== 2 failed in 0.06s ===============================
